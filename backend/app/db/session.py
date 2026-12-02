@@ -9,8 +9,11 @@ engine = create_engine(settings.db_url, connect_args=connection_args)
 @event.listens_for(engine, "connect")
 def enable_sqlite_foreign_keys(db_api_connection, _):
     if is_sqlite:
-        with db_api_connection.cursor() as cursor:
+        cursor = db_api_connection.cursor()
+        try:
             cursor.execute("PRAGMA foreign_keys=ON")
+        finally:
+            cursor.close()
 
 SessionLocal = sessionmaker(bind=engine, autoflush=True, autocommit=False)
 

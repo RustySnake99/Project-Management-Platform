@@ -15,7 +15,7 @@ def password_verify(password: str, password_hash: str) -> bool:
         return False
 def access_token_maker(user_id: int) -> str:
     now = datetime.now(timezone.utc)
-    payload = {"sub": str(user_id), "jti": uuid.uuid4().hex, "timestamp": now, "expiry": now + timedelta(minutes=settings.token_expiry_minutes)}
+    payload = {"sub": str(user_id), "jti": uuid.uuid4().hex, "iat": now, "exp": now + timedelta(minutes=settings.token_expiry_minutes)}
 
     return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
 def decode_access_token(token: str) -> dict | None:
