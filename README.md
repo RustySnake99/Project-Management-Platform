@@ -1,6 +1,6 @@
 # Project Management Platform
 
-A lightweight, Jira/Trello-inspired project management app. Users register, create projects, invite members, and track tasks. Every action is authorised by a centralised **Policy-Based Access Control (PBAC)** layer, not by roles.
+A lightweight project management app. Users register, create projects, invite members, and track tasks. Every action is authorised by a centralised **Policy-Based Access Control (PBAC)** layer, not by roles.
 
 Built as a Full Stack Engineer assignment with **FastAPI**, **React**, and **SQLite**.
 
