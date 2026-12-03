@@ -16,7 +16,8 @@ class CreateTask(BaseModel):
     due_date: date | None = None
 
 class UpdateTask(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    model_config = ConfigDict(extra="forbid")
+    title: str | None = Field(default=None, min_length=1, max_length=200)
     description: str | None = Field(default=None, max_length=5000)
     status: TaskStatus | None = None
     priority: TaskPriority | None = None

@@ -8,7 +8,7 @@ from app.models import RevokedToken, User
 from app.schemas.auth import RegisterRequest
 
 def register_user(db: Session, data: RegisterRequest) -> User:
-    email = data.email
+    email = data.email.lower()
     if db.scalar(select(User).where(User.email == email)):
         raise ConflictError("This email is already registered!")
     user = User(email=email, name=data.name, password_hash=password_hasher(data.password))

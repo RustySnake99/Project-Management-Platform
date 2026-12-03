@@ -69,7 +69,7 @@ def update_task(db: Session, user: User, task_id: int, data: UpdateTask) -> Task
         if i in changes and changes[i] is None:
             raise AppError(f"Field '{i}' cannot be Null!")
     if "assigned_to_id" in changes:
-        _ensure_assigned_to_is_member(task.project, changes["assgned_to_id"])
+        _ensure_assigned_to_is_member(task.project, changes["assigned_to_id"])
 
     new_status = changes.get("status", task.status)
     if new_status == TaskStatus.COMPLETED and COMPLETION_FIELDS & changes.keys():

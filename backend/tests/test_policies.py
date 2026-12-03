@@ -59,6 +59,11 @@ def test_completion_checks_pending_changes():
     ctx = {"changes": {"assigned_to_id": 2}}
     assert is_allowed(MEMBER, Action.COMPLETE_TASK, task, ctx)
 
+def test_only_members_view_project():
+    project = make_project()
+    assert is_allowed(OWNER, Action.VIEW_PROJECT, project)
+    assert is_allowed(MEMBER, Action.VIEW_PROJECT, project)
+    assert not is_allowed(OUTSIDER, Action.VIEW_PROJECT, project)
 
 def test_forbidden_error():
     with pytest.raises(ForbiddenError):

@@ -7,7 +7,7 @@ def is_member(user: User, project: Project) -> bool:
 def project_create_permission(user, resource, ctx) -> bool:
     return True
 def project_view_permission(user, project: Project, ctx) -> bool:
-    return is_owner(user, project)
+    return is_member(user, project)
 def project_update_permission(user, project: Project, ctx) -> bool:
     return is_owner(user, project)
 def project_delete_permsission(user, project: Project, ctx) -> bool:
