@@ -23,7 +23,7 @@ class MemberOutput(BaseModel):
     name: str
     email: EmailStr
     join_date: datetime
-class ProjectDetails(BaseModel):
+class ProjectDetails(ProjectOutput):
     members: list[MemberOutput]
 class AddMemberRequest(BaseModel):
     email: EmailStr

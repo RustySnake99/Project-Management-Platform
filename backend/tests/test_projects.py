@@ -103,3 +103,13 @@ def test_project_status_filter(client, create_user, create_project):
     r = client.get("/api/v1/projects?status=archived", headers=owner["headers"]).json()
     assert [p["id"] for p in r["items"]] == [archived["id"]]
     assert active["id"] not in [p["id"] for p in r["items"]]
+
+def test_project_detail_includes_id_and_owner(client, create_user, create_project):
+    owner = create_user("owner")
+    project = create_project(owner)
+    r = client.get(f"/api/v1/projects/{project['id']}", headers=owner["headers"])
+    body = r.json()
+    assert body["id"] == project["id"]
+    assert body["owner_id"] == owner["id"]
+    assert body["status"] == "active"
+    assert len(body["members"]) == 1

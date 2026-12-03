@@ -11,6 +11,13 @@
   --warning: #d97706;
 }
 
+.fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #12141c;

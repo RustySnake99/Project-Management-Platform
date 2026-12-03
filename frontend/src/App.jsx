@@ -22,12 +22,11 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:projectId" element={<ProjectDetail />} />
+              <Route path="/tasks/:taskId" element={<TaskDetail />} />
             </Route>
           </Route>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:projectId" element={<ProjectDetail />} />
-          <Route path="/tasks/:taskId" element={<TaskDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AuthProvider>

@@ -19,8 +19,12 @@ export default function Layout() {
                     <NavLink to="/projects">Projects</NavLink>
                 </nav>
                 <div className="nav-user">
-                    <span>{user.name}</span>
-                    <button className="btn btn-secondary" onClick={handleLogout}>Logout</button>
+                    <div className="nav-user">
+                        <span>{user.name}</span>
+                        <Link to="/projects" className="btn btn-primary btn-sm">New project</Link>
+                        <Link to="/" className="btn btn-primary btn-sm">Home</Link>
+                        <button className="btn btn-secondary" onClick={handleLogout}>Logout</button>
+                    </div>
                 </div>
             </header>
             <main className="container">
